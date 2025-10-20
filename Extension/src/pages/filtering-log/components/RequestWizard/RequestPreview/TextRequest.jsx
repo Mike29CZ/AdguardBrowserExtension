@@ -22,7 +22,7 @@ import beautify from 'js-beautify';
 
 import { ContentType as RequestType } from 'tswebextension';
 
-const getBeautifier = (type: RequestType) => {
+const getBeautifier = (type) => {
     switch (type) {
         case RequestType.Document:
         case RequestType.Subdocument:
@@ -32,7 +32,7 @@ const getBeautifier = (type: RequestType) => {
         case RequestType.Stylesheet:
             return beautify.css;
         default:
-            return (i: string) => i;
+            return (i) => i;
     }
 };
 
@@ -40,10 +40,6 @@ export const TextRequest = ({
     text,
     requestType,
     shouldBeautify,
-}: {
-    text: string;
-    requestType: RequestType;
-    shouldBeautify: boolean;
 }) => {
     const [textState, setTextState] = useState(text);
 

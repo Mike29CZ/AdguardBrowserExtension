@@ -52,7 +52,7 @@ export const RequestPreview = observer(() => {
 
     const { selectedEvent } = logStore;
 
-    const { requestType, requestUrl } = selectedEvent as any;
+    const { requestType, requestUrl } = selectedEvent;
 
     const isText = requestType === RequestType.Document
         || requestType === RequestType.Subdocument
@@ -74,7 +74,7 @@ export const RequestPreview = observer(() => {
     const [previewState, send] = useMachine(
         fetchMachine.provide({
             actors: {
-                fetchData: fromPromise(getFetcher() as any),
+                fetchData: fromPromise(getFetcher()),
             },
         }),
     );
@@ -108,7 +108,7 @@ export const RequestPreview = observer(() => {
     const beautifyButtonTitle = translator.getMessage('filtering_log_details_modal_beautify_button');
 
     const renderContent = () => {
-        if (previewState.matches(FetchStates.LOADING as never)) {
+        if (previewState.matches(FetchStates.LOADING)) {
             return (
                 <div className="request-preview__status">
                     <span className="request-info__value request-preview__text">
@@ -117,7 +117,7 @@ export const RequestPreview = observer(() => {
                 </div>
             );
         }
-        if (previewState.matches(FetchStates.FAILURE as never)) {
+        if (previewState.matches(FetchStates.FAILURE)) {
             return (
                 <div className="request-preview__status">
                     <span className="request-info__error request-preview__text">
@@ -134,7 +134,7 @@ export const RequestPreview = observer(() => {
                 </div>
             );
         }
-        if (previewState.matches(FetchStates.SUCCESS as never)) {
+        if (previewState.matches(FetchStates.SUCCESS)) {
             if (isImage) {
                 return (
                     <ImageRequest
@@ -185,7 +185,7 @@ export const RequestPreview = observer(() => {
                 >
                     {backToRequestButtonTitle}
                 </button>
-                {isText && previewState.matches(FetchStates.SUCCESS as never) && (
+                {isText && previewState.matches(FetchStates.SUCCESS) && (
                     <button
                         type="button"
                         className="button button--l button--transparent request-modal__button"

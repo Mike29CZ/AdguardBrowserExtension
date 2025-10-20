@@ -9,6 +9,7 @@
         "Extension/",
         "Extension/pages",
         "Extension/assets/js/preload-theme.js",
+        "Extension/src/**/*.jsx",
         ".eslintrc.cjs",
         "tests/.eslintrc.cjs",
         "tools/browser-test/.eslintrc.cjs",
@@ -16,5 +17,11 @@
         "Extension/src/background/.eslintrc.cjs",
         "Extension/src/background/schema/.eslintrc.cjs",
         "tools/resources/dangerous-rules/.eslintrc.cjs"
-    ]
+    ],
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "tswebextension": ["./Extension/src/background/tswebextension/tswebextension-mv3.ts"]
+        }
+    }
 }
