@@ -20,4 +20,4 @@
 // it is an alias for manifest-specific implementation of the rules rules limits
 // service. It will be replaced with mv2 or mv3 version during the build
 // via webpack.
-export { executeScript, type ExecuteScriptOptions } from 'scripting-service';
+export { executeScript } from 'scripting-service';

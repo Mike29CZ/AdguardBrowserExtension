@@ -18,7 +18,7 @@
 
 import browser from 'webextension-polyfill';
 
-import { executeScript, type ExecuteScriptOptions } from '../services/scripting';
+import { executeScript } from '../services/scripting';
 import { logger } from '../../common/logger';
 
 import { KeepAliveCommon } from './keep-alive-common';
@@ -96,12 +96,8 @@ export class KeepAlive extends KeepAliveCommon {
         // eslint-disable-next-line no-restricted-syntax
         for (const tab of tabs) {
             try {
-                /**
-                 * Type assertion is needed because of the difference in types between MV2 and MV3
-                 * and here is only MV3-specific executeScript should be used.
-                 */
                 // eslint-disable-next-line no-await-in-loop
-                await executeScript(tab.id, { func: keepAliveFunc } as ExecuteScriptOptions);
+                await executeScript(tab.id, { func: keepAliveFunc });
                 return;
             } catch (e) {
                 // use debug level to avoid extension errors when blocking pages is loading
