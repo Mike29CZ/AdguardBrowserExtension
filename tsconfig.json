@@ -1,9 +1,8 @@
 {
     "extends": "./tsconfig.base.json",
-    "include": [
-    ],
+    "include": [],
     "references": [
-        { "path": "./tsconfig.with_types_mv3.json" },
-        { "path": "./tsconfig.with_types_mv2.json" }
+        { "path": "./tsconfig.mv3.json" },
+        { "path": "./tsconfig.mv2.json" }
     ]
 }

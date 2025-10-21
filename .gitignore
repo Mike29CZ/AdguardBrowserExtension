@@ -11,8 +11,8 @@ coverage/
 .eslintcache
 Makefile
 .env
-tsconfig.with_types_mv2.tsbuildinfo
-tsconfig.with_types_mv3.tsbuildinfo
+tsconfig.mv2.tsbuildinfo
+tsconfig.mv3.tsbuildinfo
 
 # Contains integration test run files.
 tools/tmp
