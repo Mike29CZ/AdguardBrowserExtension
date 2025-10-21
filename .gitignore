@@ -1,6 +1,5 @@
 .DS_Store
 build/
-dist/
 .idea/
 .vscode/*
 !.vscode/extensions.json
